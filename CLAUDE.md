@@ -32,6 +32,15 @@ Discussions tab, not in git.
   per-viewpoint scene pages map by a permanent `comment_id` in their front
   matter, which moves with the content when chapters are renumbered. Nothing
   in this repository decides which page a thread belongs to.
+- **A reader's activity here can lock a page there** (added 2026-12-26).
+  By Dermot's ruling of 2026-11-10 (in star-rangers' `CLAUDE.md`), a page
+  locks once someone other than him comments on, replies in or reacts to its
+  thread. That repository's `scripts/lock-pages.js`, run by hand, reads the
+  discussions on both boards, ignores bots, and lists the pages to lock; with
+  `--write` it adds them to `lib/locked-pages.json`. It counts a reaction only
+  when run with a `GITHUB_TOKEN`. It finds the page from the thread's title,
+  so a page thread that has been retitled no longer matches, and it sees only
+  what is on the board when it runs.
 - **The README's *Taking part* section (added 2026-11-12, two days after the
   sister board's) restates what star-rangers already says and rules nothing
   of its own.** Its moderation sentence is the note under every page's
